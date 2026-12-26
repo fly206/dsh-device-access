@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "On-demand host device access",
+    "description": "Request user-approved, session-scoped access to allow-listed host device nodes and run commands with those devices mounted in the sandbox.",
+    "detail": "docs/DETAIL.md"
+  }
+}

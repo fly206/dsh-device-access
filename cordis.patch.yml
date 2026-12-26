@@ -1,0 +1,47 @@
+# On-demand host device access. This bundle does NOT replace the sandbox
+# provider; it adds tools and post-processes the active provider's bwrap argv.
+- insert:
+    - id: device-access
+      name: '@fly206/dsh-device-access'
+      config:
+        # All device nodes resolved by realpath must live under this directory.
+        deviceRoot: /dev
+        # Glob whitelist for character devices the model may request
+        # (paths are matched after symlink resolution, e.g. /dev/serial/by-id/x
+        # resolves to /dev/ttyUSB0 and is matched as /dev/ttyUSB0).
+        allowedDevices:
+          - /dev/ttyUSB*
+          - /dev/ttyACM*
+          - /dev/ttyS*
+          - /dev/ttyAMA*
+          - /dev/ttyTHS*
+          - /dev/ttyRPMSG*
+          - /dev/rfcomm*
+          - /dev/bus/usb/**
+          - /dev/dri/*
+          - /dev/snd/*
+          - /dev/input/*
+          - /dev/hidraw*
+          - /dev/video*
+          - /dev/v4l/*
+          - /dev/i2c-*
+          - /dev/spidev*
+          - /dev/gpiochip*
+        # Glob denylist, checked before the whitelist. Block devices are always
+        # rejected and /dev/mem, /dev/kmem, /dev/oldmem, /dev/port can never be
+        # allowed even when omitted here.
+        deniedDevices:
+          - /dev/console
+          - /dev/kmsg
+          - /dev/tty0*
+          - /dev/tty[1-9]*
+          - /dev/ptmx
+          - /dev/pts/**
+        # When false, only read-only (--ro-bind) device requests are accepted.
+        allowWriteAccess: true
+        maxDevicesPerSession: 8
+        commandTimeoutMs: 60000
+        maxOutputBytes: 131072
+        # Depth below deviceRoot scanned by host_devices, and its listed cap.
+        listDepth: 4
+        maxListEntries: 200
