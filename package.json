@@ -1,6 +1,6 @@
 {
   "name": "@fly206/dsh-device-access",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Session-scoped, user-approved access to host character devices from inside the DSH bwrap sandbox (device_bash, host_devices, approval flow).",
   "type": "module",
   "license": "MIT",
