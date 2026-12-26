@@ -12,7 +12,7 @@
 dsh plugin --profile web add github:fly206/dsh-device-access
 ```
 
-如果已发布到 npm：
+从 npm 安装：
 
 ```bash
 dsh plugin --profile web add @fly206/dsh-device-access
